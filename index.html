@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mystical Zodiac Fortune - Explore Your Destiny</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Starry Background -->
+    <div class="stars"></div>
+    <div class="twinkling"></div>
+    <div class="clouds"></div>
+    
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="title">
+                <span class="mystical-text">Mystical Zodiac Fortune</span>
+                <div class="subtitle">Explore Your Destiny Path ✨</div>
+            </h1>
+        </header>
+
+        <!-- User Input Section -->
+        <section class="input-section" id="inputSection">
+            <div class="input-container">
+                <h2 class="section-title">Choose Your Zodiac Sign 🌟</h2>
+                <form id="zodiacForm" class="zodiac-form">
+                    <div class="form-group">
+                        <label for="zodiacSelect">Select Your Zodiac Sign</label>
+                        <select id="zodiacSelect" name="zodiacSign" required>
+                            <option value="">Choose your zodiac sign...</option>
+                            <option value="aries">♈ Aries (March 21 - April 19)</option>
+                            <option value="taurus">♉ Taurus (April 20 - May 20)</option>
+                            <option value="gemini">♊ Gemini (May 21 - June 20)</option>
+                            <option value="cancer">♋ Cancer (June 21 - July 22)</option>
+                            <option value="leo">♌ Leo (July 23 - August 22)</option>
+                            <option value="virgo">♍ Virgo (August 23 - September 22)</option>
+                            <option value="libra">♎ Libra (September 23 - October 22)</option>
+                            <option value="scorpio">♏ Scorpio (October 23 - November 21)</option>
+                            <option value="sagittarius">♐ Sagittarius (November 22 - December 21)</option>
+                            <option value="capricorn">♑ Capricorn (December 22 - January 19)</option>
+                            <option value="aquarius">♒ Aquarius (January 20 - February 18)</option>
+                            <option value="pisces">♓ Pisces (February 19 - March 20)</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="generate-btn">
+                        <span class="btn-text">Generate Today's Fortune ✨</span>
+                        <div class="btn-glow"></div>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Fortune Display Section -->
+        <section class="fortune-section" id="fortuneSection" style="display: none;">
+            <div class="fortune-container">
+                <!-- Zodiac Symbol Area -->
+                <div class="zodiac-symbol-container">
+                    <div class="zodiac-symbol" id="zodiacSymbol"></div>
+                    <div class="zodiac-name" id="zodiacName"></div>
+                    <div class="today-date" id="todayDate"></div>
+                </div>
+
+                <!-- Fortune Content -->
+                <div class="fortune-content">
+                    <div class="fortune-card">
+                        <h3 class="card-title">Today's Fortune ✨</h3>
+                        <div class="fortune-text" id="dailyFortune"></div>
+                    </div>
+
+                    <div class="fortune-grid">
+                        <div class="fortune-card">
+                            <h3 class="card-title">Love Fortune 💕</h3>
+                            <div class="fortune-text" id="loveFortune"></div>
+                        </div>
+                        <div class="fortune-card">
+                            <h3 class="card-title">Career Fortune 💼</h3>
+                            <div class="fortune-text" id="careerFortune"></div>
+                        </div>
+                        <div class="fortune-card">
+                            <h3 class="card-title">Wealth Analysis 💰</h3>
+                            <div class="fortune-text" id="wealthFortune"></div>
+                        </div>
+                        <div class="fortune-card">
+                            <h3 class="card-title">Health Reminder 🌸</h3>
+                            <div class="fortune-text" id="healthFortune"></div>
+                        </div>
+                    </div>
+
+                    <div class="recommendations">
+                        <div class="recommendation-card positive">
+                            <h3 class="card-title">Suggested Activities 🌟</h3>
+                            <ul class="recommendation-list" id="suggestedActivities"></ul>
+                        </div>
+                        <div class="recommendation-card negative">
+                            <h3 class="card-title">Activities to Avoid ⚠️</h3>
+                            <ul class="recommendation-list" id="avoidedActivities"></ul>
+                        </div>
+                    </div>
+
+                    <div class="color-recommendation">
+                        <h3 class="card-title">Today's Lucky Color 🎨</h3>
+                        <div class="color-display" id="luckyColor">
+                            <div class="color-circle"></div>
+                            <div class="color-description"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Zodiac Analysis Section -->
+        <section class="zodiac-analysis" id="zodiacAnalysis" style="display: none;">
+            <div class="analysis-container">
+                <h2 class="section-title">Zodiac Deep Analysis 🌌</h2>
+                <div class="analysis-content" id="analysisContent"></div>
+            </div>
+        </section>
+
+        <!-- Regenerate Button -->
+        <div class="regenerate-section" id="regenerateSection" style="display: none;">
+            <button class="regenerate-btn" onclick="showInputSection()">
+                <span>Generate New Fortune ✨</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Audio Control -->
+    <div class="audio-control">
+        <button id="audioToggle" class="audio-btn">
+            <span class="audio-icon">🔊</span>
+        </button>
+    </div>
+
+    <!-- Background Music -->
+    <audio id="backgroundMusic" loop>
+        <source src="audio/ambient.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="js/zodiac-data.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html> 

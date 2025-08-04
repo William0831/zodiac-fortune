@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mystical Zodiac Fortune - Feature Demo</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 20px;
+            color: white;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .demo-section {
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+        }
+        .demo-section h2 {
+            color: #ffd700;
+            margin-bottom: 20px;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .feature-card {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            padding: 20px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .feature-card h3 {
+            color: #ffd700;
+            margin-bottom: 10px;
+        }
+        .zodiac-preview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .zodiac-item {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .zodiac-symbol {
+            font-size: 2rem;
+            margin-bottom: 5px;
+        }
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            color: #333;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255,215,0,0.3);
+        }
+        .screenshot {
+            background: rgba(0,0,0,0.3);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        .screenshot img {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>✨ Mystical Zodiac Fortune ✨</h1>
+            <p>Explore your destiny path, experience the mysterious world of astrology</p>
+        </div>
+
+        <div class="demo-section">
+            <h2>🌟 Project Features</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3>🎨 Mysterious Black Theme</h3>
+                    <p>Deep black background with starry effects, creating a cosmic atmosphere that immerses users in the mysterious world of astrology.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>⚡ Dynamic Visual Effects</h3>
+                    <p>Smooth animations and gradient effects, including glowing zodiac symbols, fade-in content, button hover effects, and other interactive elements.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🎯 Personalized Fortune</h3>
+                    <p>Automatically calculates zodiac sign based on user birth information and generates exclusive daily fortune content.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>📊 Comprehensive Fortune Analysis</h3>
+                    <p>Includes detailed analysis of love, career, wealth, health, and other aspects.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>💡 Smart Suggestion System</h3>
+                    <p>Provides personalized activity recommendations and taboo reminders based on zodiac characteristics.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🎨 Lucky Color Recommendations</h3>
+                    <p>Recommends daily lucky colors based on zodiac characteristics and explains color meanings.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h2>🌌 Supported Zodiac Signs</h2>
+            <div class="zodiac-preview">
+                <div class="zodiac-item">
+                    <div class="zodiac-symbol">♈</div>
+                    <div>Aries</div>
+                    <small>3.21-4.19</small>
+                </div>
+                <div class="zodiac-item">
+                    <div class="zodiac-symbol">♉</div>
+                    <div>Taurus</div>
+                    <small>4.20-5.20</small>
+                </div>
+                <div class="zodiac-item">
+                    <div class="zodiac-symbol">♊</div>
+                    <div>Gemini</div>
+                    <small>5.21-6.20</small>
+                </div>
+                <div class="zodiac-item">
+                    <div class="zodiac-symbol">♋</div>
+                    <div>Cancer</div>
+                    <small>6.21-7.22</small>
+                </div>
+                <div class="zodiac-item">
+                    <div class="zodiac-symbol">♌</div>
+                    <div>Leo</div>
+                    <small>7.23-8.22</small>
+                </div>
+                <div class="zodiac-item">
+                    <div class="zodiac-symbol">♍</div>
+                    <div>Virgo</div>
+                    <small>8.23-9.22</small>
+                </div>
+                <div class="zodiac-item">
+                    <div class="zodiac-symbol">♎</div>
+                    <div>Libra</div>
+                    <small>9.23-10.22</small>
+                </div>
+                <div class="zodiac-item">
+                    <div class="zodiac-symbol">♏</div>
+                    <div>Scorpio</div>
+                    <small>10.23-11.21</small>
+                </div>
+                <div class="zodiac-item">
+                    <div class="zodiac-symbol">♐</div>
+                    <div>Sagittarius</div>
+                    <small>11.22-12.21</small>
+                </div>
+                <div class="zodiac-item">
+                    <div class="zodiac-symbol">♑</div>
+                    <div>Capricorn</div>
+                    <small>12.22-1.19</small>
+                </div>
+                <div class="zodiac-item">
+                    <div class="zodiac-symbol">♒</div>
+                    <div>Aquarius</div>
+                    <small>1.20-2.18</small>
+                </div>
+                <div class="zodiac-item">
+                    <div class="zodiac-symbol">♓</div>
+                    <div>Pisces</div>
+                    <small>2.19-3.20</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h2>🚀 Technical Features</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3>📱 Responsive Design</h3>
+                    <p>Perfectly adapts to desktop, tablet, and mobile devices, ensuring excellent user experience across all platforms.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🎵 Audio Support</h3>
+                    <p>Optional background music feature enhances immersive experience, users can freely control playback.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>⚡ Modern Technology Stack</h3>
+                    <p>Uses modern technologies like HTML5, CSS3, JavaScript ES6+ to ensure performance and compatibility.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🎨 Customizable Themes</h3>
+                    <p>Supports color theme customization, visual effects can be adjusted as needed.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h2>📋 Feature List</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3>User Input</h3>
+                    <ul>
+                        <li>Birth date selection</li>
+                        <li>Birth time (optional)</li>
+                        <li>Birth place input</li>
+                        <li>Form validation</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h3>Fortune Generation</h3>
+                    <ul>
+                        <li>Automatic zodiac calculation</li>
+                        <li>Daily fortune content</li>
+                        <li>Multi-dimensional analysis</li>
+                        <li>Personalized descriptions</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h3>Activity Suggestions</h3>
+                    <ul>
+                        <li>Recommended activities</li>
+                        <li>Taboo activity reminders</li>
+                        <li>Personalized suggestions</li>
+                        <li>Dynamic generation</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h3>Zodiac Analysis</h3>
+                    <ul>
+                        <li>Personality trait analysis</li>
+                        <li>Strengths and weaknesses display</li>
+                        <li>Lucky color recommendations</li>
+                        <li>Life advice</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h2>🎯 How to Use</h2>
+            <div style="text-align: center;">
+                <p style="font-size: 1.2rem; margin-bottom: 20px;">
+                    1. Open website → 2. Enter birth information → 3. Generate fortune → 4. View results → 5. Regenerate
+                </p>
+                <a href="index.html" class="cta-button">🚀 Try Now</a>
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h2>📁 Project Structure</h2>
+            <div style="background: rgba(0,0,0,0.3); border-radius: 10px; padding: 20px; font-family: monospace;">
+                <pre style="margin: 0; color: #ffd700;">
+zodiac-fortune/
+├── index.html          # Main page
+├── demo.html           # Demo page
+├── css/
+│   └── style.css       # Style file
+├── js/
+│   ├── main.js         # Main logic
+│   └── zodiac-data.js  # Zodiac data
+├── audio/
+│   └── ambient.mp3     # Background music
+├── images/             # Image resources
+└── README.md           # Project description</pre>
+            </div>
+        </div>
+    </div>
+</body>
+</html> 

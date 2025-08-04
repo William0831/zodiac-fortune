@@ -1,0 +1,640 @@
+/* 基础样式重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 基础变量 */
+:root {
+    --primary-bg: #000000;
+    --secondary-bg: #0a0a0a;
+    --card-bg: rgba(20, 20, 30, 0.8);
+    --text-primary: #ffffff;
+    --text-secondary: #b8b8b8;
+    --accent-purple: #8b5cf6;
+    --accent-blue: #3b82f6;
+    --accent-pink: #ec4899;
+    --accent-yellow: #fbbf24;
+    --accent-green: #10b981;
+    --border-glow: rgba(139, 92, 246, 0.3);
+    --shadow-glow: 0 0 20px rgba(139, 92, 246, 0.2);
+    --cute-shadow: 0 8px 32px rgba(139, 92, 246, 0.15);
+}
+
+/* 基础样式 */
+body {
+    font-family: 'Comic Sans MS', 'Chalkboard SE', 'Roboto', sans-serif;
+    background: var(--primary-bg);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    min-height: 100vh;
+    position: relative;
+}
+
+/* 星空背景 */
+.stars {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: transparent url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="0.5" fill="white"/><circle cx="80" cy="40" r="0.3" fill="white"/><circle cx="40" cy="80" r="0.4" fill="white"/><circle cx="90" cy="90" r="0.2" fill="white"/><circle cx="10" cy="60" r="0.3" fill="white"/><circle cx="70" cy="10" r="0.4" fill="white"/></svg>') repeat;
+    animation: twinkle 4s ease-in-out infinite;
+    z-index: -3;
+}
+
+.twinkling {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    z-index: -2;
+}
+
+.clouds {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, transparent 30%, rgba(139, 92, 246, 0.1) 50%, transparent 70%);
+    animation: cloudMove 20s linear infinite;
+    z-index: -1;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+}
+
+@keyframes cloudMove {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+/* 主容器 */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+/* 头部样式 */
+.header {
+    text-align: center;
+    margin-bottom: 60px;
+    padding: 40px 0;
+}
+
+.title {
+    font-family: 'Orbitron', monospace;
+    font-size: 3rem;
+    font-weight: 900;
+    background: linear-gradient(45deg, var(--accent-purple), var(--accent-pink), var(--accent-yellow));
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradientShift 3s ease-in-out infinite;
+    margin-bottom: 20px;
+    text-shadow: 0 0 30px rgba(139, 92, 246, 0.3);
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    font-weight: 300;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-family: 'Comic Sans MS', 'Chalkboard SE', sans-serif;
+}
+
+@keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+/* 输入区域样式 */
+.input-section {
+    margin-bottom: 60px;
+}
+
+.input-container {
+    background: var(--card-bg);
+    border: 2px solid var(--border-glow);
+    border-radius: 25px;
+    padding: 40px;
+    backdrop-filter: blur(10px);
+    box-shadow: var(--cute-shadow);
+    max-width: 600px;
+    margin: 0 auto;
+    animation: fadeInUp 1s ease-out;
+    position: relative;
+    overflow: hidden;
+}
+
+.input-container::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(139, 92, 246, 0.1), transparent);
+    animation: rotate 10s linear infinite;
+    z-index: -1;
+}
+
+@keyframes rotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.section-title {
+    font-family: 'Comic Sans MS', 'Chalkboard SE', sans-serif;
+    font-size: 1.8rem;
+    margin-bottom: 30px;
+    text-align: center;
+    color: var(--accent-pink);
+    text-shadow: 0 0 10px rgba(236, 72, 153, 0.3);
+}
+
+.zodiac-form {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-weight: 500;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-family: 'Comic Sans MS', 'Chalkboard SE', sans-serif;
+}
+
+.form-group input,
+.form-group select {
+    padding: 18px 20px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 2px solid rgba(139, 92, 246, 0.3);
+    border-radius: 15px;
+    color: var(--text-primary);
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(5px);
+    font-family: 'Comic Sans MS', 'Chalkboard SE', sans-serif;
+}
+
+.form-group select {
+    cursor: pointer;
+}
+
+.form-group select option {
+    background: var(--card-bg);
+    color: var(--text-primary);
+    padding: 10px;
+    font-family: 'Comic Sans MS', 'Chalkboard SE', sans-serif;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--accent-pink);
+    box-shadow: 0 0 20px rgba(236, 72, 153, 0.3);
+    transform: translateY(-3px);
+}
+
+.form-group input::placeholder {
+    color: rgba(255, 255, 255, 0.3);
+}
+
+/* 生成按钮 */
+.generate-btn {
+    position: relative;
+    padding: 20px 40px;
+    background: linear-gradient(45deg, var(--accent-pink), var(--accent-purple));
+    border: none;
+    border-radius: 50px;
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    margin-top: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-family: 'Comic Sans MS', 'Chalkboard SE', sans-serif;
+    box-shadow: 0 10px 30px rgba(236, 72, 153, 0.3);
+}
+
+.generate-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(236, 72, 153, 0.4);
+}
+
+.generate-btn:active {
+    transform: translateY(-2px);
+}
+
+.btn-glow {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s ease;
+}
+
+.generate-btn:hover .btn-glow {
+    left: 100%;
+}
+
+/* 运势展示区域 */
+.fortune-section {
+    margin-bottom: 60px;
+    animation: fadeInUp 1s ease-out;
+}
+
+.fortune-container {
+    background: var(--card-bg);
+    border: 2px solid var(--border-glow);
+    border-radius: 25px;
+    padding: 40px;
+    backdrop-filter: blur(10px);
+    box-shadow: var(--cute-shadow);
+}
+
+/* 星座图案容器 */
+.zodiac-symbol-container {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 30px;
+}
+
+.zodiac-symbol {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 20px;
+    border: 3px solid var(--accent-pink);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    background: rgba(236, 72, 153, 0.1);
+    animation: symbolGlow 2s ease-in-out infinite alternate;
+    box-shadow: 0 0 30px rgba(236, 72, 153, 0.3);
+}
+
+.zodiac-name {
+    font-family: 'Comic Sans MS', 'Chalkboard SE', sans-serif;
+    font-size: 1.5rem;
+    color: var(--accent-pink);
+    font-weight: 700;
+    margin-bottom: 10px;
+    text-shadow: 0 0 10px rgba(236, 72, 153, 0.3);
+}
+
+.today-date {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    font-weight: 300;
+    letter-spacing: 1px;
+    font-family: 'Comic Sans MS', 'Chalkboard SE', sans-serif;
+}
+
+@keyframes symbolGlow {
+    0% { box-shadow: 0 0 20px rgba(236, 72, 153, 0.3); }
+    100% { box-shadow: 0 0 40px rgba(236, 72, 153, 0.6); }
+}
+
+/* 运势卡片 */
+.fortune-card {
+    background: rgba(255, 255, 255, 0.08);
+    border: 2px solid rgba(236, 72, 153, 0.2);
+    border-radius: 20px;
+    padding: 25px;
+    margin-bottom: 20px;
+    backdrop-filter: blur(5px);
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 25px rgba(236, 72, 153, 0.1);
+}
+
+.fortune-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(236, 72, 153, 0.2);
+}
+
+.card-title {
+    font-family: 'Comic Sans MS', 'Chalkboard SE', sans-serif;
+    font-size: 1.2rem;
+    color: var(--accent-pink);
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-shadow: 0 0 8px rgba(236, 72, 153, 0.3);
+}
+
+.fortune-text {
+    color: var(--text-secondary);
+    line-height: 1.6;
+    font-size: 1rem;
+    font-family: 'Comic Sans MS', 'Chalkboard SE', sans-serif;
+}
+
+/* 运势网格 */
+.fortune-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+/* 建议区域 */
+.recommendations {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.recommendation-card {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    padding: 25px;
+    backdrop-filter: blur(5px);
+    border: 2px solid;
+}
+
+.recommendation-card.positive {
+    border-color: rgba(16, 185, 129, 0.3);
+    box-shadow: 0 8px 25px rgba(16, 185, 129, 0.1);
+}
+
+.recommendation-card.negative {
+    border-color: rgba(239, 68, 68, 0.3);
+    box-shadow: 0 8px 25px rgba(239, 68, 68, 0.1);
+}
+
+.recommendation-list {
+    list-style: none;
+    padding: 0;
+}
+
+.recommendation-list li {
+    padding: 8px 0;
+    color: var(--text-secondary);
+    position: relative;
+    padding-left: 20px;
+    font-family: 'Comic Sans MS', 'Chalkboard SE', sans-serif;
+}
+
+.recommendation-list li::before {
+    content: '✨';
+    position: absolute;
+    left: 0;
+    color: var(--accent-pink);
+}
+
+/* 颜色推荐 */
+.color-recommendation {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    padding: 30px;
+    backdrop-filter: blur(5px);
+    border: 2px solid rgba(236, 72, 153, 0.2);
+    box-shadow: 0 8px 25px rgba(236, 72, 153, 0.1);
+}
+
+.color-display {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.color-circle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 3px solid var(--accent-pink);
+    animation: colorPulse 2s ease-in-out infinite;
+    box-shadow: 0 0 20px rgba(236, 72, 153, 0.3);
+}
+
+.color-description {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    font-family: 'Comic Sans MS', 'Chalkboard SE', sans-serif;
+}
+
+@keyframes colorPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+/* 星座解析区域 */
+.zodiac-analysis {
+    margin-bottom: 60px;
+    animation: fadeInUp 1s ease-out;
+}
+
+.analysis-container {
+    background: var(--card-bg);
+    border: 2px solid var(--border-glow);
+    border-radius: 25px;
+    padding: 40px;
+    backdrop-filter: blur(10px);
+    box-shadow: var(--cute-shadow);
+}
+
+.analysis-content {
+    color: var(--text-secondary);
+    line-height: 1.8;
+    font-size: 1rem;
+    font-family: 'Comic Sans MS', 'Chalkboard SE', sans-serif;
+}
+
+/* 重新生成按钮 */
+.regenerate-section {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.regenerate-btn {
+    padding: 18px 35px;
+    background: linear-gradient(45deg, var(--accent-blue), var(--accent-purple));
+    border: none;
+    border-radius: 50px;
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-family: 'Comic Sans MS', 'Chalkboard SE', sans-serif;
+    box-shadow: 0 8px 25px rgba(59, 130, 246, 0.3);
+}
+
+.regenerate-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(59, 130, 246, 0.4);
+}
+
+/* 音频控制 */
+.audio-control {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 1000;
+}
+
+.audio-btn {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: rgba(236, 72, 153, 0.2);
+    border: 2px solid var(--accent-pink);
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 25px rgba(236, 72, 153, 0.2);
+}
+
+.audio-btn:hover {
+    background: rgba(236, 72, 153, 0.3);
+    transform: scale(1.1);
+    box-shadow: 0 12px 30px rgba(236, 72, 153, 0.3);
+}
+
+.audio-icon {
+    font-size: 1.3rem;
+}
+
+/* 动画效果 */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .container {
+        padding: 15px;
+    }
+    
+    .title {
+        font-size: 2rem;
+    }
+    
+    .input-container,
+    .fortune-container,
+    .analysis-container {
+        padding: 25px;
+    }
+    
+    .recommendations {
+        grid-template-columns: 1fr;
+    }
+    
+    .fortune-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .zodiac-symbol {
+        width: 100px;
+        height: 100px;
+        font-size: 2.5rem;
+    }
+    
+    .audio-control {
+        bottom: 20px;
+        right: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .title {
+        font-size: 1.5rem;
+    }
+    
+    .subtitle {
+        font-size: 1rem;
+    }
+    
+    .section-title {
+        font-size: 1.4rem;
+    }
+    
+    .generate-btn {
+        padding: 15px 30px;
+        font-size: 1rem;
+    }
+}
+
+/* 加载动画 */
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(236, 72, 153, 0.3);
+    border-radius: 50%;
+    border-top-color: var(--accent-pink);
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* 隐藏滚动条但保持功能 */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--accent-pink);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-purple);
+} 
